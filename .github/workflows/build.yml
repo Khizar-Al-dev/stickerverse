@@ -14,7 +14,10 @@ jobs:
         run: |
           mkdir -p project
           for z in part*.zip; do unzip -o -q "$z" -d project; done
-          ls project
+          echo "--- lib files ---"
+          find project/lib -type f
+          find project/lib -type f ! -name main.dart -delete
+          grep -q StickerVerseApp project/lib/main.dart && echo "main.dart OK"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
